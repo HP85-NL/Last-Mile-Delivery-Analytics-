@@ -1,5 +1,5 @@
 -- ============================================================
---  PatelDelivers BV — Star Schema DDL
+--  SwiftRoute NL (simulated) — Star Schema DDL
 --  Module 2: Data Engineering Foundation
 --  Dialect: PostgreSQL (compatible with Redshift / Azure Synapse
 --           with minor type adjustments noted inline)

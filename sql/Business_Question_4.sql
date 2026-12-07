@@ -97,16 +97,6 @@ GROUP BY
 ORDER BY wasted_cost_eur DESC
 LIMIT 15;
 
--- 
--- CASE
---         WHEN p.parcel_locker_nearby = 'No'
---          AND ROUND(
---                 SUM(CASE WHEN f.attempt_1_status = 'Failed'
---                          THEN 1.0 ELSE 0 END)
---                 / COUNT(*) * 100
---              , 1) > 13    (we have changed to 11, for more priority and get better result)
---         THEN 'Install locker - High Priority'
---         WHEN p.parcel_locker_nearby = 'No'
---         THEN 'Review coverage'
---         ELSE 'Monitor'
---     END                                             AS recommendation
+-- Locker priority threshold: failure rate above 11%.
+-- 11% sits just above the fleet-average first-attempt failure rate (10.8%),
+-- so the rule flags postcodes with no parcel locker that fail more often than average.

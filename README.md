@@ -1,7 +1,9 @@
 # Last-Mile Delivery Analytics - Dutch Logistics Platform 
 
-> **1 in 10 parcels fails on first delivery attempt in the Netherlands.**  
-> This project finds exactly where, exactly why, and what three actions recover **€146M in value at industry scale** — built end-to-end with Python, MySQL, SQL, and Power BI.
+> **About 1 in 10 parcels fails on the first delivery attempt.**  
+> This project shows where first attempts fail, why, what it costs in money and CO₂, and which three actions would help most — built end-to-end with Python, MySQL, SQL and Power BI.
+
+> **Simulated company.** SwiftRoute NL is a fictional parcel startup. The delivery records are synthetic; postcode demographics (CBS StatLine) and weather (Open-Meteo) are real open data. Findings describe the simulation, not a real carrier. The dashboard and presentation still carry the earlier working name "Patel Delivers B.V."; that simulated business is not the author's own company.
 
 **Stack:** Python 3.10 · pandas · SQLAlchemy · MySQL 8.0 · Power BI Desktop · CBS StatLine · Open-Meteo API · PostNL 2023 benchmarks
 
@@ -9,13 +11,13 @@
 
 ## The Business Problem
 
-Patel Delivers BV is a Dutch last-mile delivery startup operating across **5 cities** — Amsterdam, Rotterdam, Utrecht, Den Haag, and Eindhoven. Like every logistics operator in the Netherlands, they face two compounding problems:
+SwiftRoute NL is a simulated Dutch last-mile delivery startup operating across **5 cities** — Amsterdam, Rotterdam, Utrecht, Den Haag, and Eindhoven. Like every logistics operator in the Netherlands, they face two compounding problems:
 
 **Operational Cost** — Every failed first-attempt delivery means sending a driver back a second time at full cost. At a 10.8% failure rate across 24,923 shipments, the wasted operational spend accumulates fast.
 
-**Carbon Emissions** — 10.7% of every gram of CO₂ Pateldelivers emits produces zero value — burned on failed delivery trips. With EU sustainability reporting obligations tightening in 2026, this is no longer just an environmental metric. It is a financial and regulatory one.
+**Carbon Emissions** — 10.7% of the CO₂ SwiftRoute NL emits produces zero value — burned on failed delivery trips. With EU sustainability reporting obligations tightening in 2026, this is no longer just an environmental metric. It is a financial and regulatory one.
 
-Patel Delivers needed their first data analyst to answer three questions:
+SwiftRoute NL needed its first data analyst to answer three questions:
 - **Where** are failures concentrated?
 - **Why** are they happening?
 - **What** should be done about it — and what is the quantified impact?
@@ -38,16 +40,18 @@ Patel Delivers needed their first data analyst to answer three questions:
 
 ## Business Impact
 
-Three recommendations, quantified at two scales:
+Three recommendations, sized as a **Scenario** (assumed effects, not measured ones):
 
-| Recommendation | Annual Saving | CO₂ Saved | PostNL Scale |
+| Recommendation | Assumed effect | Annual saving | CO₂ saved per year |
 |---|---|---|---|
-| 🏪 Parcel lockers — Rotterdam 3025, 3012, 3021 | €91 | 14.7g | **€4,095,000** |
-| 🤖 Predictive dispatch — all cities | €2,737 | 504.7g | **€123,165,000** |
-| ⚡ Fleet electrification — 50% to 80% | €425 | 3,683g | **€19,125,000** |
-| **Combined** | **€3,253** | **4,202g** | **€146,385,000** |
+| 🏪 Parcel lockers — Rotterdam 3025, 3012, 3021 | Prevents 60% of "not home" failures in these postcodes | €91 | 14.7 g |
+| 🤖 Pre-dispatch contact — all cities | Prevents 70% of "not home" failures | €2,737 | 504.7 g |
+| ⚡ Fleet electrification | Cuts diesel-van CO₂ by 30% and cost by 2% | €425 | 3,683 g |
+| **Combined** | | **≈ €3,250** | **≈ 4.2 kg** |
 
-> *PostNL scale applies a 45,000x multiplier based on daily shipment volume ratio. Assumptions documented in `/sql/Q5_business_impact.sql`.*
+Three-year totals divided by three, for this small simulated operation (24,923 parcels over three years). Not included: the cost of lockers, messaging and new vehicles, and customer acceptance. A pilot would measure the real effects. Calculation: [`sql/Business_Question_5.sql`](sql/Business_Question_5.sql).
+
+> *An earlier version scaled these savings to "€146M at national carrier scale" with a 45,000× multiplier. That figure is withdrawn: a straight multiplication ignores how different a national network is from five-city simulated data.*
 
 ---
 
@@ -68,7 +72,7 @@ Three recommendations, quantified at two scales:
 ### Postcode Heatmap — Rotterdam Priority Zones
 ![Postcode Heatmap](Screenshot/Post%20Heatmap.png)
 
-### Business Impact — €146M at PostNL Scale
+### Business Impact — three recommendations
 ![Business Impact](Screenshot/Business%20Impact.png)
 
 ---
@@ -103,11 +107,11 @@ Every SQL file answers one specific business question:
 
 | File | Business Question | Key Output |
 |---|---|---|
-| `Q1_city_fail_analysis.sql` | Where are deliveries failing and what does it cost? | Rotterdam 11.6%, Amsterdam €4,047 wasted |
-| `Q2_fail_reason_analysis.sql` | Why are deliveries failing? | Not home = 50.1% of all failures |
-| `Q3_vehicle_co2_analysis.sql` | What is the carbon cost? | 10.7% CO₂ wasted, fossil fleet emits 10× more |
-| `Q4_postcode_risk_analysis.sql` | Which zones are highest risk? | 3 Rotterdam postcodes, no lockers |
-| `Q5_business_impact.sql` | What should SwiftRoute do? | 3 recommendations, €146M at scale |
+| `Business_Question_1.sql` | Where are deliveries failing and what does it cost? | Rotterdam 11.6%, Amsterdam €4,047 wasted |
+| `Business_Question_2.sql` | Why are deliveries failing? | Not home = 50.1% of all failures |
+| `Business_Question_3.sql` | What is the carbon cost? | 10.7% CO₂ wasted, fossil fleet emits 10× more |
+| `Business_Question_4.sql` | Which zones are highest risk? | 3 Rotterdam postcodes, no lockers (locker priority = no locker nearby and failure rate above 11%, just above the 10.8% fleet average) |
+| `Business_Question_5.sql` | What should SwiftRoute do? | 3 recommendations, ≈ €3,250 a year (Scenario) |
 
 ---
 
@@ -162,29 +166,18 @@ This project demonstrates intermediate-to-senior SQL patterns:
 ## Repository Structure
 
 ```
-swiftroute-analytics/
+Last-Mile-Delivery-Analytics-/
 ├── README.md
-├── python/
-│   └── load_all_tables.ipynb           ← ETL pipeline — Excel to MySQL
+├── Python (ETL)/
+│   └── SwiftRoute_ETL_GitHub.ipynb     ← ETL pipeline — Excel to MySQL
 ├── sql/
-│   ├── Q1_city_fail_analysis.sql
-│   ├── Q2_fail_reason_analysis.sql
-│   ├── Q3_vehicle_co2_analysis.sql
-│   ├── Q4_postcode_risk_analysis.sql
-│   ├── Q5_business_impact.sql
-│   └── views_create.sql                ← All 5 views in one file
-├── powerbi/
-│   ├── PatelDelivers_Dashboard.pbix
-│   └── screenshots/
-│       ├── 00_home_page.png
-│       ├── 01_executive_overview.png
-│       ├── 02_failure_analysis.png
-│       ├── 03_carbon_fleet.png
-│       ├── 04_postcode_heatmap.png
-│       └── 05_business_impact.png
-└── presentation/
-    └── PatelDelivers_BV_Analysis.pptx
+│   ├── 01_schema_create.sql            ← star schema + views
+│   ├── 02_kpi_queries.sql
+│   ├── Business_Question_1.sql … Business_Question_5.sql
+└── Screenshot/                         ← 6 dashboard screenshots
 ```
+
+Not yet published: the synthetic Excel workbook and how it was generated, the Power BI file (.pbix) and the presentation. Until the dataset is published, the analysis cannot be rebuilt from this repository.
 
 ---
 
@@ -199,20 +192,20 @@ swiftroute-analytics/
 **Step 1 — Create the database**
 ```sql
 CREATE DATABASE swiftroute;
-USE PatelDelivers;
+USE swiftroute;
 ```
 
 **Step 2 — Run the ETL pipeline**
 ```bash
-# Open load_all_tables.ipynb in Jupyter
+# Open Python (ETL)/SwiftRoute_ETL_GitHub.ipynb in Jupyter
 # Update EXCEL_PATH to your local file location
 # Run all cells — loads all 6 tables automatically
 ```
 
 **Step 3 — Create analytical views**
 ```sql
--- Run views_create.sql in MySQL Workbench
--- Creates all 5 views used by Power BI
+-- Run sql/01_schema_create.sql (section 11 creates the views)
+-- Creates the views used by Power BI
 ```
 
 **Step 4 — Connect Power BI**
@@ -229,7 +222,7 @@ Select all 6 tables + 5 views → Load
 
 **Rate vs absolute cost tell different stories** — Rotterdam has the worst fail rate but Amsterdam generates the most wasted cost. Prioritising by rate alone would direct budget to the wrong city. This distinction is what separates surface-level analysis from decision-ready insight.
 
-**"Not home" is a scheduling problem, not an operational one** — 50.1% of failures happen because the customer was absent. The driver did everything correctly. The solution is predictive dispatch before departure, not operational improvement after the fact.
+**"Not home" is a scheduling problem, not an operational one** — 50.1% of failures happen because the customer was absent. The driver did everything correctly. The solution is contact before dispatch (delivery window, safe place or locker), not operational improvement after the fact.
 
 **Synthetic data requires documented calibration** — every parameter in this dataset is benchmarked against a published source. Data transparency is non-negotiable in professional analytics work, and proactively documenting assumptions builds more credibility than hiding them.
 
@@ -244,7 +237,7 @@ This project was deliberately designed around two themes that are commercially r
 The methodology — business question first, data second, recommendation third — mirrors how analytics is applied in professional Dutch logistics teams at PostNL, DSV, and bol.com.
 
 **Open to data analyst opportunities in the Netherlands.**  
-[Connect on LinkedIn](https://www.linkedin.com/in/YOUR-LINKEDIN-URL) · [Portfolio](https://YOUR-PORTFOLIO-URL)
+[Connect on LinkedIn](https://www.linkedin.com/in/harshil-patel-188b2274/) · [Portfolio](https://hp85-nl.github.io/Portfolio/) · [Case study](https://hp85-nl.github.io/Portfolio/last-mile-delivery.html)
 
 ---
 
