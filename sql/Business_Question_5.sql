@@ -156,7 +156,11 @@ SELECT
     recommendation,
     impacted_deliveries,
     annual_cost_saving_eur,
-    annual_co2_saving_grams,
-    -- Scale to PostNL size (45,000x multiplier)
-    ROUND(annual_cost_saving_eur * 45000, 0)        AS postnl_scale_saving_eur
+    annual_co2_saving_grams
 FROM recommendation_summary;
+-- Classification: Scenario. Savings use assumed effects (lockers prevent 60% of
+-- "not home" failures in the three postcodes; pre-dispatch contact prevents 70%;
+-- electrification cuts diesel-van CO2 by 30% and cost by 2%), three-year totals / 3.
+-- An earlier version multiplied the result by 45,000 to show "national carrier scale".
+-- That figure was removed: a straight multiplication ignores how different a national
+-- network is from this five-city simulated operation.
