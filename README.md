@@ -3,7 +3,7 @@
 > **About 1 in 10 parcels fails on the first delivery attempt.**  
 > This project shows where first attempts fail, why, what it costs in money and CO₂, and which three actions would help most — built end-to-end with Python, MySQL, SQL and Power BI.
 
-> **Simulated company.** SwiftRoute NL is a fictional parcel startup. The delivery records are synthetic; postcode demographics (CBS StatLine) and weather (Open-Meteo) are real open data. Findings describe the simulation, not a real carrier. The dashboard and presentation still carry the earlier working name "Patel Delivers B.V."; that simulated business is not the author's own company.
+> **Simulated company.** SwiftRoute NL is a fictional parcel startup. The delivery records are synthetic; postcode demographics (CBS StatLine) and weather (Open-Meteo) are real open data. Findings describe the simulation, not a real carrier. The presentation slides may still carry an earlier working name, "Patel Delivers B.V."; that simulated business is not the author's own company.
 
 **Stack:** Python 3.10 · pandas · SQLAlchemy · MySQL 8.0 · Power BI Desktop · CBS StatLine · Open-Meteo API · PostNL 2023 benchmarks
 
